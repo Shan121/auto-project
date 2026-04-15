@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { Product, SortOption } from '@/types';
+import { Product, SortOption } from '@/types/product';
 
 interface ProductsState {
   items: Product[];
@@ -69,7 +69,7 @@ const filterAndSortProducts = (
   query: string,
   sort: SortOption
 ): Product[] => {
-  let filtered = products.filter((product) =>
+  const filtered = products.filter((product) =>
     product.title.toLowerCase().includes(query.toLowerCase())
   );
 
